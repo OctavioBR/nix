@@ -1,5 +1,12 @@
 { lib, ... }:
+let
+  email = "4429577+OctavioBR@users.noreply.github.com";
+  pubkey = lib.trim (builtins.readFile ./files/ssh/id_ed25519.pub);
+in
 {
+  # Trusted signing keys, so `git log --show-signature` / `%G?` can verify commits
+  home.file.".ssh/allowed_signers".text = "${email} ${pubkey}\n";
+
   programs.git = {
     enable = true;
     lfs.enable = true;
@@ -15,8 +22,9 @@
     settings = {
       user = {
         name = "Octávio Richter";
-        email = "4429577+OctavioBR@users.noreply.github.com";
+        inherit email;
       };
+      gpg.ssh.allowedSignersFile = "~/.ssh/allowed_signers";
       core = {
         editor = "micro";
         ignorecase = false;
