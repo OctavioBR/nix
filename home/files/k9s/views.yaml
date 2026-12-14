@@ -1,0 +1,46 @@
+views:
+  v1/nodes:
+    sortColumn: AGE:desc
+    columns:
+    - NAME
+    - NODE-TYPE:.metadata.labels['node-type']
+    - AGE
+    - PODS|N
+    - STATUS
+    - TAINTS
+    - VERSION
+    - INSTANCE_TYPE:.metadata.labels['beta\.kubernetes\.io/instance-type']
+    - ZONE:.metadata.labels['topology\.kubernetes\.io/zone']
+    - ROLE
+    - CPU
+    - MEM
+    - '%CPU'
+    - '%MEM'
+    - CPU/A
+    - MEM/A
+  v1/pods:
+    sortColumn: NODE:asc
+    columns:
+    - NAMESPACE
+    - NAME
+    - AGE
+    - READY
+    - STATUS
+    - RESTARTS
+    - NODE
+    - IMAGE_TAG:.spec.containers[0].image|split(":")|.[1]
+    - CPU
+    - MEM
+    - '%CPU/R'
+    - '%CPU/L'
+    - '%MEM/R'
+    - '%MEM/L'
+    - IP
+    - PF
+
+  v1/pods@flink:
+    sortColumn: NAME:asc
+    columns:
+    - NAMESPACE
+    - NAME
+    - IMAGE_TAG:.spec.containers[0].image|split(":")|.[-1]
