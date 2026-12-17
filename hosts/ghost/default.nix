@@ -31,8 +31,14 @@
 
   services.xserver = {
     enable = true;
+    videoDrivers = [ "nvidia" ];
     xkb.layout = "us";
     xkb.variant = "";
+  };
+  hardware.nvidia = {
+    branch = "legacy_580";
+    open = false;
+    modesetting.enable = true;
   };
   services.displayManager.sddm.enable = true;
   services.desktopManager.plasma6.enable = true;
@@ -49,7 +55,6 @@
 
   users.users."octavio" = {
     isNormalUser = true;
-    description = "Octavio";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
       kdePackages.kate
