@@ -47,11 +47,14 @@
     pulse.enable = true;
   };
 
-  users.users.${user} = {
+  users.users."octavio" = {
     isNormalUser = true;
+    description = "Octavio";
     extraGroups = [ "networkmanager" "wheel" ];
-    packages = [ pkgs.kdePackages.kate ];
-  }
+    packages = with pkgs; [
+      kdePackages.kate
+    ];
+  };
   programs.firefox.enable = true;
   nixpkgs.config.allowUnfree = true;
 
