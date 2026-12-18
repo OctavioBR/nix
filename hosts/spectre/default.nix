@@ -1,12 +1,9 @@
 # Notebook
 {
-  imports = [
-    ../common.nix
-    ./hardware-configuration.nix
-  ];
+  imports = [ ./hardware-configuration.nix ];
 
   networking.hostName = "spectre";
-  system.stateVersion = "26.11"; # the NixOS release this host was installed with; never bump it
+  system.stateVersion = "26.11";
 
   hardware.bluetooth.enable = true;
 }

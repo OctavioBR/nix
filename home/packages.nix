@@ -61,6 +61,7 @@
     brave
     chromium
     kdePackages.filelight
+    kdePackages.kate
     kdePackages.kamoso
 
     # Fonts. README: fira-code; ghostty/kitty use MesloLGS Nerd Font Mono

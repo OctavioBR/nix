@@ -4,6 +4,7 @@
   # Boot: UEFI + systemd-boot (the NixOS installer default)
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   nix.settings = {
     experimental-features = [
@@ -21,29 +22,55 @@
     dates = "weekly";
     options = "--delete-older-than 30d";
   };
-  # terraform (BSL), vscode and claude-code are unfree
+
   nixpkgs.config.allowUnfree = true;
 
   networking.networkmanager.enable = true;
   time.timeZone = "America/Sao_Paulo";
+  # English UI, Brazilian formats (dates, numbers, currency, paper, units)
   i18n.defaultLocale = "en_US.UTF-8";
+  i18n.extraLocaleSettings = {
+    LC_ADDRESS = "pt_BR.UTF-8";
+    LC_IDENTIFICATION = "pt_BR.UTF-8";
+    LC_MEASUREMENT = "pt_BR.UTF-8";
+    LC_MONETARY = "pt_BR.UTF-8";
+    LC_NAME = "pt_BR.UTF-8";
+    LC_NUMERIC = "pt_BR.UTF-8";
+    LC_PAPER = "pt_BR.UTF-8";
+    LC_TELEPHONE = "pt_BR.UTF-8";
+    LC_TIME = "pt_BR.UTF-8";
+  };
 
-  # Desktop: KDE Plasma 6 on Wayland (same as the Debian box)
+  # Desktop: KDE Plasma 6 on Wayland
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
   };
   services.desktopManager.plasma6.enable = true;
+  # X11 too: keeps the Plasma X11 session, and hosts' videoDrivers live here
+  services.xserver = {
+    enable = true;
+    xkb.layout = "us";
+    xkb.variant = "";
+  };
+  services.printing.enable = true;
+
+  # Audio: PipeWire (with PulseAudio and 32-bit ALSA compatibility)
+  services.pulseaudio.enable = false;
+  security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
     pulse.enable = true;
   };
 
-  # README: `octavio ALL=(ALL) NOPASSWD: ALL`
+  programs.firefox.enable = true;
+
+  # octavio ALL=(ALL) NOPASSWD: ALL
   security.sudo.wheelNeedsPassword = false;
 
-  # README: `chsh -s $(which zsh)`; system-level zsh is needed for login shells
-  # and for completions of system packages.
+  # chsh -s $(which zsh)
   programs.zsh.enable = true;
 
   # Support native Linux binaries bundled with VS Code extensions (e.g. Claude Code).

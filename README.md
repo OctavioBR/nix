@@ -9,9 +9,9 @@ NixOS + home-manager config for my machines, replacing my apt/curl-based
 | `spectre` | notebook |
 
 ```
-flake.nix          inputs: nixpkgs 26.11, home-manager 26.11, pure (my prompt fork)
-hosts/common.nix   shared system config: boot, KDE Plasma, docker, sudo, zsh, ssh-agent, 1Password
-hosts/<name>/      per-machine: hostname, stateVersion, hardware-configuration.nix
+flake.nix          inputs: nixpkgs 26.11, home-manager 26.11, pure prompt fork
+nixos/             shared system config for every host: boot, locale, KDE Plasma, audio, shell, 1Password
+hosts/<name>/      per-machine: hostname, stateVersion, drivers, hardware-configuration.nix
 home/              home-manager: packages, zsh, git, ssh, tmux, terminals, tools
 home/files/        the dotfiles themselves, sourced by the modules above
 ```
