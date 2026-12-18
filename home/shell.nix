@@ -59,8 +59,8 @@ in
 
     initContent = lib.mkMerge [
       (lib.mkOrder 550 ''
-        # Pure prompt (OctavioBR fork, pinned as a flake input)
-        fpath+=(${inputs.pure})
+        # Use the managed Pure prompt symlink so compaudit checks its secure parent.
+        fpath+=("${config.xdg.configHome}/zsh/pure")
       '')
       # Before fzf's integration (order 910) so fzf owns Ctrl-R, as with ~/.fzf.zsh before
       (lib.mkOrder 900 ''
@@ -82,6 +82,7 @@ in
   # Your function/alias/keybinding files, kept as plain shell
   xdg.configFile."zsh/aliases.sh".source = ./files/zsh/aliases.sh;
   xdg.configFile."zsh/ohmyzsh.sh".source = ./files/zsh/ohmyzsh.sh;
+  xdg.configFile."zsh/pure".source = "${inputs.pure}";
 
   # Replaces `[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh`
   programs.fzf = {
