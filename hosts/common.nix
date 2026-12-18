@@ -46,6 +46,9 @@
   # and for completions of system packages.
   programs.zsh.enable = true;
 
+  # Support native Linux binaries bundled with VS Code extensions (e.g. Claude Code).
+  programs.nix-ld.enable = true;
+
   # README: Docker CE from docker's apt repo + `usermod -aG docker`
   virtualisation.docker.enable = true;
 
