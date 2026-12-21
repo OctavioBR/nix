@@ -9,6 +9,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Personal fork of the pure prompt (adds AWS profile + kube context).
     # Not a flake: just pinned source, updated with `nix flake update pure`.
     pure = {
