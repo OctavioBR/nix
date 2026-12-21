@@ -50,11 +50,8 @@
         };
     in
     {
-      # Full machine: `sudo nixos-rebuild switch --flake .#ghost` (or .#spectre)
       nixosConfigurations = nixpkgs.lib.genAttrs [ "ghost" "spectre" ] mkHost;
 
-      # Home only, for any Linux with Nix installed:
-      # `nix run home-manager/release-26.11 -- switch --flake .#octavio`
       homeConfigurations.${user} = home-manager.lib.homeManagerConfiguration {
         pkgs = import nixpkgs {
           inherit system;

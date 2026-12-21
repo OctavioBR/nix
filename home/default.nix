@@ -10,7 +10,7 @@
 
   home.username = user;
   home.homeDirectory = "/home/${user}";
-  home.stateVersion = "26.11"; # set once, never bump it
+  home.stateVersion = "26.11";
 
   xdg.enable = true;
   programs.home-manager.enable = true;
