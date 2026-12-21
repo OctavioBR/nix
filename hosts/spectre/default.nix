@@ -11,9 +11,6 @@
 
   hardware.bluetooth.enable = true;
 
-  # Secure Boot with our own keys (`sudo sbctl create-keys`, then
-  # `sbctl enroll-keys --microsoft` in Setup Mode). Lanzaboote replaces
-  # systemd-boot, which nixos/default.nix enables for every host.
   boot.loader.systemd-boot.enable = lib.mkForce false;
   boot.lanzaboote = {
     enable = true;
@@ -21,9 +18,6 @@
   };
   environment.systemPackages = [ pkgs.sbctl ];
 
-  # Unlock LUKS with the TPM, sealed to PCR 7 (Secure Boot state and keys):
-  # `sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 /dev/nvme0n1p6`
-  # The passphrase stays enrolled as a fallback.
   boot.initrd.luks.devices."luks-e1b58b34-1271-41e0-a71d-86569a1a6a4a".crypttabExtraOpts = [
     "tpm2-device=auto"
   ];
