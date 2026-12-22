@@ -23,15 +23,15 @@
   ];
 
   # Intel BE200 Wi-Fi (iwlwifi) fails to come back after suspend.
-  # Keep PCIe power management off, and reset the card around sleep.
+  # Keep PCIe power management off and recover the card if resume fails.
   # boot.kernelPackages = lib.mkForce pkgs.linuxPackages; # LTS kernel may avoid regressions
   boot.kernelParams = ["pcie_aspm=off" "pcie_port_pm=off"];
   networking.networkmanager.wifi.powersave = false;
 
-  # Remove the Wi-Fi card from the PCI bus before sleep and rescan after resume.
+  # Reset the PCI device if wlo1 is missing or unavailable after resume.
   # `journalctl -b -u wifi-pci-reset`
   systemd.services.wifi-pci-reset = {
-    description = "Reset Wi-Fi PCI device on suspend/resume";
+    description = "Recover Wi-Fi after failed resume";
 
     wantedBy = [ "sleep.target" ];
     before = [ "sleep.target" ];
@@ -45,16 +45,40 @@
       Type = "oneshot";
       RemainAfterExit = true;
 
-      # 0000:01:00.0 is the Wi-Fi card on spectre (wlo1).
-      ExecStart = pkgs.writeShellScript "wifi-remove" ''
+      ExecStart = "${pkgs.coreutils}/bin/true";
+
+      ExecStop = pkgs.writeShellScript "wifi-recover" ''
+        set -eu
+        export LC_ALL=C
+
         device=/sys/bus/pci/devices/0000:01:00.0
+        nmcli=${pkgs.networkmanager}/bin/nmcli
+
+        ${pkgs.coreutils}/bin/sleep 2
+
+        if [ "$($nmcli radio wifi)" != "enabled" ]; then
+          exit 0
+        fi
+
+        if [ -e /sys/class/net/wlo1 ]; then
+          state=$($nmcli -g GENERAL.STATE device show wlo1)
+
+          case "$state" in
+            "20 ("*) ;;
+            *)
+              echo "Wi-Fi available: $state. Skipping reset."
+              exit 0
+              ;;
+          esac
+        fi
+
+        echo "Wi-Fi unavailable. Recovering PCI device."
+
         if [ -e "$device/remove" ]; then
           echo 1 > "$device/remove"
+          ${pkgs.coreutils}/bin/sleep 2
         fi
-      '';
 
-      ExecStop = pkgs.writeShellScript "wifi-rescan" ''
-        ${pkgs.coreutils}/bin/sleep 3
         echo 1 > /sys/bus/pci/rescan
       '';
     };
