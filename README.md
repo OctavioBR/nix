@@ -32,7 +32,7 @@ Clone it to exactly that path: Claude settings, htop and micro configs are
 - Sync Brave browser
 - Filter 1password extension vaults
 - Sign in google
-- Sign in Github
+- Sign in Github + `gh auth login`
 - Open vscode and signin sync
 
 ## Day to day
