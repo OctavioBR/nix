@@ -44,9 +44,9 @@ in
     kubectl-neat
 
     # AI tooling
-    claude-code
-    opencode
-    codex
+    unstable.claude-code
+    unstable.opencode
+    unstable.codex
 
     # Dev tools
     act
