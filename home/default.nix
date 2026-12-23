@@ -6,6 +6,7 @@
     ./git.nix
     ./terminals.nix
     ./tools.nix
+    ./input.nix
   ];
 
   home.username = user;

@@ -53,6 +53,39 @@
     xkb.layout = "us";
     xkb.variant = "";
   };
+  i18n.inputMethod = {
+    enable = true;
+    type = "fcitx5";
+    fcitx5.waylandFrontend = true;
+    fcitx5.addons =
+      pkgs.lib.mapAttrsToList
+        (
+          id: label:
+          pkgs.writeTextDir "share/fcitx5/inputmethod/keyboard-${id}.conf" ''
+            [InputMethod]
+            Name=${label}
+            Icon=input-keyboard
+            Label=${label}
+            LangCode=en
+            Addon=keyboard
+            Configurable=True
+          ''
+        )
+        {
+          us-intl = "intl";
+          us = "us";
+        };
+    fcitx5.settings.inputMethod = {
+      GroupOrder."0" = "Default";
+      "Groups/0" = {
+        Name = "Default";
+        "Default Layout" = "us-intl";
+        DefaultIM = "keyboard-us";
+      };
+      "Groups/0/Items/0".Name = "keyboard-us-intl";
+      "Groups/0/Items/1".Name = "keyboard-us";
+    };
+  };
   services.printing.enable = true;
 
   # Audio: PipeWire (with PulseAudio and 32-bit ALSA compatibility)

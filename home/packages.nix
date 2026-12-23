@@ -1,4 +1,7 @@
 { lib, pkgs, ... }:
+let
+  waylandIme = "--enable-wayland-ime --wayland-text-input-version=3";
+in
 {
   home.packages = with pkgs; [
     # Term tools
@@ -53,8 +56,8 @@
     vscode
     kitty
     ghostty
-    brave
-    chromium
+    (brave.override { commandLineArgs = waylandIme; })
+    (chromium.override { commandLineArgs = waylandIme; })
     kdePackages.filelight
     kdePackages.kate
     kdePackages.kamoso
