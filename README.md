@@ -33,6 +33,8 @@ Clone it to exactly that path: Claude settings, htop and micro configs are
 - Filter 1password extension vaults
 - Sign in google
 - Sign in Github + `gh auth login`
+- Give nix a GitHub token so `nix flake update` isn't rate limited:
+  `mkdir -p ~/.config/nix && echo "access-tokens = github.com=$(gh auth token)" >> ~/.config/nix/nix.conf && chmod 600 ~/.config/nix/nix.conf`
 - Open vscode and signin sync
 
 ## Day to day
