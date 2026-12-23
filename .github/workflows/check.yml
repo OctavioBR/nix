@@ -1,0 +1,25 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: dry-build
+        run: |
+          nix build --dry-run \
+            .#nixosConfigurations.ghost.config.system.build.toplevel \
+            .#nixosConfigurations.spectre.config.system.build.toplevel \
+            .#homeConfigurations.octavio.activationPackage
+      - name: format
+        if: ${{ !cancelled() }}
+        run: nix fmt -- --ci

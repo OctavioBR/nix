@@ -1,5 +1,10 @@
 # Notebook
-{ inputs, pkgs, lib, ... }:
+{
+  inputs,
+  pkgs,
+  lib,
+  ...
+}:
 {
   imports = [
     ./hardware-configuration.nix
@@ -25,7 +30,10 @@
   # Intel BE200 Wi-Fi (iwlwifi) fails to come back after suspend.
   # Keep PCIe power management off and recover the card if resume fails.
   # boot.kernelPackages = lib.mkForce pkgs.linuxPackages; # LTS kernel may avoid regressions
-  boot.kernelParams = ["pcie_aspm=off" "pcie_port_pm=off"];
+  boot.kernelParams = [
+    "pcie_aspm=off"
+    "pcie_port_pm=off"
+  ];
   networking.networkmanager.wifi.powersave = false;
 
   # Reset the PCI device if wlo1 is missing or unavailable after resume.
