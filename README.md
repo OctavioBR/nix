@@ -40,8 +40,10 @@ Clone it to exactly that path: Claude settings, htop and micro configs are
 ## Day to day
 
 ```sh
-nix flake update && \               # upgrade everything
-sudo nixos-rebuild switch --flake . # apply changes (uses the machine's hostname)
+nix flake update                      # upgrade flake.lock
+nixos-rebuild build --flake .         # build into ./result
+nvd diff /run/current-system ./result # review what changes
+sudo nixos-rebuild switch --flake .   # apply changes (uses machine's hostname)
 ```
 
 Upgrading runtimes (node, go, jdk, python, terraform) is just `nix flake update`.

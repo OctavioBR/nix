@@ -51,6 +51,7 @@ in
     # Dev tools
     act
     hugo
+    nvd
 
     # GUI
     unstable.vscode
