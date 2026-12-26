@@ -28,7 +28,7 @@ Clone it to exactly that path: Claude settings, htop and micro configs are
 **symlinked** to the checkout so the apps can write to them.
 
 **Manual steps at first setup**:
-- Sign in 1Password: Open phone > Click on profile top left corner > Scan QR code
+- Sign and apply 1Password app settings: [docs/1password.md](docs/1password.md)
 - Sync Brave browser
 - Filter 1password extension vaults
 - Sign in google

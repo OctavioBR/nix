@@ -53,6 +53,15 @@ in
     pinentry.package = pkgs.pinentry-qt;
   };
 
+  xdg.configFile."autostart/1password.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=1Password
+    Exec=1password --silent
+    Icon=1password
+    Terminal=false
+  '';
+
   # Claude Code: settings.json is rewritten by Claude itself, so it stays mutable.
   # Auth (~/.claude/.credentials.json) is not managed: run `claude` and log in once.
   home.file.".claude/settings.json".source = live "claude/settings.json";
