@@ -53,7 +53,7 @@ in
     hugo
 
     # GUI
-    vscode
+    unstable.vscode
     kitty
     ghostty
     (brave.override { commandLineArgs = waylandIme; })
