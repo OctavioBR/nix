@@ -21,4 +21,9 @@
     run ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file kwinrc --group Wayland \
       --key InputMethod /run/current-system/sw/share/applications/org.fcitx.Fcitx5.desktop
   '';
+
+  home.activation.plasmaCursor = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file kcminputrc --group Mouse \
+      --key cursorTheme Bibata-Modern-Ice
+  '';
 }

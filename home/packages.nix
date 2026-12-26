@@ -54,6 +54,7 @@ in
     nvd
 
     # GUI
+    bibata-cursors
     unstable.vscode
     kitty
     ghostty
