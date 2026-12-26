@@ -36,6 +36,7 @@ Clone it to exactly that path: Claude settings, htop and micro configs are
 - Give nix a GitHub token so `nix flake update` isn't rate limited:
   `mkdir -p ~/.config/nix && echo "access-tokens = github.com=$(gh auth token)" >> ~/.config/nix/nix.conf && chmod 600 ~/.config/nix/nix.conf`
 - Open vscode and signin sync
+- <kbd>spectre</kbd>: enroll a fingerprint for the lock screen: `fprintd-enroll`
 
 ## Day to day
 
