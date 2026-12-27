@@ -108,6 +108,26 @@
         "type": "github"
       }
     },
+    "plasmoid-aiusage": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798337658,
+        "narHash": "sha256-AFD7th+XhQsr2pBllSe8oqch2KK5TWG8tCK/SJIEGgI=",
+        "owner": "platforges",
+        "repo": "plasmoid-aiusage",
+        "rev": "7ad7fe297afacee67545cf08ca9a32b8e6f0be67",
+        "type": "github"
+      },
+      "original": {
+        "owner": "platforges",
+        "repo": "plasmoid-aiusage",
+        "type": "github"
+      }
+    },
     "pre-commit": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -152,6 +172,7 @@
         "lanzaboote": "lanzaboote",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "plasmoid-aiusage": "plasmoid-aiusage",
         "pure": "pure"
       }
     },

@@ -52,6 +52,9 @@
     },
     "claude-sonnet-5-5": {
       "effortLevel": "low"
+    },
+    "claude-opus-5-6": {
+      "effortLevel": "medium"
     }
   },
   "pluginConfigs": {

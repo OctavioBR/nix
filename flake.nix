@@ -15,6 +15,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    plasmoid-aiusage = {
+      url = "github:platforges/plasmoid-aiusage";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     pure = {
       url = "github:OctavioBR/pure";
       flake = false;

@@ -1,5 +1,10 @@
 # Shared by every machine. Per-host bits live in hosts/<name>/default.nix.
-{ pkgs, user, ... }:
+{
+  inputs,
+  pkgs,
+  user,
+  ...
+}:
 {
   # Boot: UEFI + systemd-boot (the NixOS installer default)
   boot.loader.systemd-boot.enable = true;
@@ -141,5 +146,6 @@
     curl
     wget
     micro
+    inputs.plasmoid-aiusage.packages.${stdenv.hostPlatform.system}.default
   ];
 }
