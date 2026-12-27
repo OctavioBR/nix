@@ -7,6 +7,7 @@
     ./terminals.nix
     ./tools.nix
     ./input.nix
+    ./plasma.nix
   ];
 
   home.username = user;
