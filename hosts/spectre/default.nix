@@ -3,6 +3,7 @@
   inputs,
   pkgs,
   lib,
+  user,
   ...
 }:
 {
@@ -17,6 +18,21 @@
   services.fprintd = {
     enable = true;
     enablePam = false;
+  };
+
+  home-manager.users.${user}.programs.plasma = {
+    input.touchpads = [
+      {
+        name = "ELAN07CE:00 04F3:32C8 Touchpad";
+        vendorId = "04f3";
+        productId = "32c8";
+        naturalScroll = true;
+        accelerationProfile = "none";
+        scrollSpeed = 0.3;
+        rightClickMethod = "twoFingers";
+      }
+    ];
+    configFile.kwinrc.Xwayland.Scale = 1.7;
   };
 
   boot.loader.systemd-boot.enable = lib.mkForce false;

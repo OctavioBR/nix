@@ -11,7 +11,7 @@ NixOS + home-manager config for my machines.
 flake.nix          inputs: nixpkgs 26.11, home-manager 26.11
 nixos/             shared system config for every host: boot, locale, KDE Plasma, audio, shell, 1Password
 hosts/<name>/      per-machine: hostname, stateVersion, drivers, hardware-configuration.nix
-home/              home-manager: packages, zsh, git, ssh, tmux, terminals, tools
+home/              home-manager: packages, zsh, git, ssh, tmux, terminals, tools, Plasma settings
 home/files/        the dotfiles themselves, sourced by the modules above
 ```
 
@@ -36,6 +36,8 @@ Clone it to exactly that path: Claude settings, htop and micro configs are
 - Give nix a GitHub token so `nix flake update` isn't rate limited:
   `mkdir -p ~/.config/nix && echo "access-tokens = github.com=$(gh auth token)" >> ~/.config/nix/nix.conf && chmod 600 ~/.config/nix/nix.conf`
 - Open vscode and signin sync
+- Log out and back in to get the Plasma panel, theme and wallpaper, then set the
+  tray widgets: [docs/plasma.md](docs/plasma.md#set-by-hand)
 - <kbd>spectre</kbd>: enroll a fingerprint for the lock screen: `fprintd-enroll`
 
 ## Day to day
@@ -49,6 +51,8 @@ sudo nixos-rebuild switch --flake .   # apply changes (uses machine's hostname)
 
 Upgrading runtimes (node, go, jdk, python, terraform) is just `nix flake update`.
 For a project pinned to an older version, use a per-project `devShell` + direnv.
+
+KDE Plasma settings, and how to capture changes made in System Settings: [docs/plasma.md](docs/plasma.md)
 
 ## SSH key
 

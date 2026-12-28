@@ -56,6 +56,9 @@
     enable = true;
     xkb.layout = "us";
     xkb.variant = "";
+    # Login screen: Caps Lock is an extra Ctrl, Shift+Caps Lock is Caps Lock.
+    # The desktop has its own copy in home/plasma.nix.
+    xkb.options = "terminate:ctrl_alt_bksp,caps:ctrl_shifted_capslock";
   };
   i18n.inputMethod = {
     enable = true;
@@ -139,6 +142,12 @@
       "docker"
     ];
   };
+
+  # Avatar for the login screen, lock screen and launcher. SDDM can't read a
+  # ~/.face.icon: the home directory is private.
+  systemd.tmpfiles.rules = [
+    "L+ /var/lib/AccountsService/icons/${user} - - - - ${./files/avatar.png}"
+  ];
 
   environment.systemPackages = with pkgs; [
     git
