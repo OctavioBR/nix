@@ -14,8 +14,6 @@
   networking.hostName = "spectre";
   system.stateVersion = "26.11";
 
-  hardware.bluetooth.enable = true;
-
   services.fprintd = {
     enable = true;
     enablePam = false;

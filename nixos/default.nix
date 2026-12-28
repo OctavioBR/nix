@@ -6,7 +6,6 @@
   ...
 }:
 {
-  # Boot: UEFI + systemd-boot (the NixOS installer default)
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
@@ -31,8 +30,8 @@
   nixpkgs.config.allowUnfree = true;
 
   networking.networkmanager.enable = true;
+  hardware.bluetooth.enable = true;
   time.timeZone = "America/Sao_Paulo";
-  # English UI, Brazilian formats (dates, numbers, currency, paper, units)
   i18n.defaultLocale = "en_US.UTF-8";
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "pt_BR.UTF-8";
