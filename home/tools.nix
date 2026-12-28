@@ -67,6 +67,8 @@ in
   home.file.".claude/settings.json".source = live "claude/settings.json";
   home.file.".claude/AGENTS.md".source = ./files/claude/AGENTS.md;
   home.file.".claude/CLAUDE.md".source = ./files/claude/CLAUDE.md;
+  # Unbinds Ctrl+J (newline) so VS Code can toggle its panel from the chat input.
+  home.file.".claude/keybindings.json".source = ./files/claude/keybindings.json;
   home.file.".claude/statusline-command.sh".source = ./files/claude/statusline-command.sh;
 
   xdg.configFile."htop/htoprc".source = live "htop/htoprc";
