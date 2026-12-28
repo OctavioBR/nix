@@ -52,6 +52,7 @@ in
     act
     hugo
     nvd
+    nixfmt
 
     # GUI
     bibata-cursors
