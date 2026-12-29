@@ -6,10 +6,28 @@
 |---|---|
 | Settings shared by both machines | `home/plasma.nix` |
 | Touchpad and Xwayland scale | `hosts/spectre/default.nix` |
+| Tablet mode: rotation and on-screen keyboard | `hosts/spectre/tablet.nix` |
 | Wallpaper (desktop and lock screen) | `home/files/plasma/wallpaper.jpg` |
 | Avatar, login screen keyboard | `nixos/default.nix`, `nixos/files/avatar.png` |
 
 Caps Lock is an extra Ctrl, and Shift+Caps Lock is the regular Caps Lock. This is set twice, for the desktop and for the login screen, so change both.
+
+## Tablet mode (spectre)
+
+Folding the screen all the way back puts KWin in tablet mode:
+
+- **Rotation**: the screen follows the accelerometer. System Settings > Display can change this to always or never.
+- **On-screen keyboard**: opens when a text field is tapped by touch or pen, not by mouse. Long-press a letter for its accents, and use the globe key to switch between English (`ç` is a long press on `c`) and Portuguese (`ç` has its own key).
+
+KWin runs only one input method at a time, so the `tablet-input-method` user service swaps fcitx5 (which types `ç` on the physical keyboard) for Plasma Keyboard in tablet mode, and back.
+
+If something doesn't react to folding:
+
+```sh
+busctl --user get-property org.kde.KWin /org/kde/KWin org.kde.KWin.TabletModeManager tabletMode
+journalctl --user -b -u tablet-input-method
+monitor-sensor --accel # orientation as the screen is turned
+```
 
 ## Applying changes
 

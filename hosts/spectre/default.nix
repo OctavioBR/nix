@@ -9,6 +9,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./tablet.nix
     inputs.lanzaboote.nixosModules.lanzaboote
   ];
 
