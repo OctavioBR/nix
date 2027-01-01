@@ -42,6 +42,12 @@ Clone it to exactly that path: Claude settings, htop and micro configs are
 
 ## Day to day
 
+Run `./upgrade` to update `flake.lock`, build the system and show the diff.
+Enter `y`, `Y` or `yes` to switch. Any other response skips the switch and
+leaves the updated lock file and build result in place.
+
+To run the steps manually, use
+
 ```sh
 nix flake update                      # upgrade flake.lock
 nixos-rebuild build --flake .         # build into ./result

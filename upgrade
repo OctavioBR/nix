@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd -- "$(dirname -- "$0")"
+
+nix flake update
+nixos-rebuild build --flake .
+nvd diff /run/current-system ./result
+
+printf 'Switch to the new NixOS configuration? [y/N] '
+if IFS= read -r answer && [[ $answer == y || $answer == Y || $answer == yes ]]; then
+  sudo nixos-rebuild switch --flake .
+else
+  echo 'Skipped switch.'
+fi
