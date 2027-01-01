@@ -47,6 +47,7 @@ in
     unstable.claude-code
     unstable.opencode
     unstable.codex
+    bubblewrap
 
     # Dev tools
     act
